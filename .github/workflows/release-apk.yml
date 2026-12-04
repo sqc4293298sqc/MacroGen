@@ -10,11 +10,10 @@ on:
 permissions:
   contents: write
 
-timeout-minutes: 10
-
 jobs:
   release:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Download APK
         run: |
