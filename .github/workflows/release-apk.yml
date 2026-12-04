@@ -18,15 +18,15 @@ jobs:
       - name: Download APK
         run: |
           set -x
-          curl -L --fail --max-time 120 --retry 2 --retry-delay 3 -o MacroGen-3D-2.9.51-90.apk "https://aka.doubaocdn.com/s/qrvdylb3VN"
-          ls -l MacroGen-3D-2.9.51-90.apk
-          echo "5ed00cecbd941fa5e0c3b40576fe3e19b560c139ead7a28be38c7627eeca14b8  MacroGen-3D-2.9.51-90.apk" | sha256sum -c -
+          curl -L --fail --max-time 120 --retry 2 --retry-delay 3 -o MacroGen-3D-2.9.52-91.apk "https://aka.doubaocdn.com/s/6iyErgz7m8"
+          ls -l MacroGen-3D-2.9.52-91.apk
+          echo "b224c32c3f042759fb521a17461c95d567138caf1754fd7a70f9d94e464f383a  MacroGen-3D-2.9.52-91.apk" | sha256sum -c -
       - name: Create release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -x
-          timeout 120 gh release create v2.9.51 MacroGen-3D-2.9.51-90.apk \
+          timeout 120 gh release create v2.9.52 MacroGen-3D-2.9.52-91.apk \
             --repo "$GITHUB_REPOSITORY" \
-            --title "MacroGen 3D 2.9.51" \
-            --notes "Android 2.9.51 (90): polyfill FinalizationRegistry/WeakRef for old WebView (Android 10, Chromium 74-83), fixing the boot error on vivo Y30 and similar devices."
+            --title "MacroGen 3D 2.9.52" \
+            --notes "Android 2.9.52 (91): skip OCCT at startup on WebView below Chromium 114; app opens with 2D tools even when 3D kernel is unsupported, and shows WebView upgrade guidance when entering 3D."
