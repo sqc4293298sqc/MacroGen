@@ -1,0 +1,29 @@
+name: release-apk
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download APK
+        run: |
+          curl -L --fail --retry 3 -o MacroGen-3D-2.9.50-89.apk "https://aka.doubaocdn.com/s/e5NYK4ky37"
+          echo "eaaef05d2656f78e742cb3460b44b27800b12a5c284cf0f5d6c0e268727f138d  MacroGen-3D-2.9.50-89.apk" | sha256sum -c -
+          ls -l MacroGen-3D-2.9.50-89.apk
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create v2.9.50 MacroGen-3D-2.9.50-89.apk \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "MacroGen 3D 2.9.50" \
+            --notes "Android 2.9.50 (89): fix soft keyboard closing while typing in tolerance and feed pages; inputs now update results in place and keep focus."
