@@ -10,20 +10,24 @@ on:
 permissions:
   contents: write
 
+timeout-minutes: 10
+
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
       - name: Download APK
         run: |
-          curl -L --fail --retry 3 -o MacroGen-3D-2.9.51-90.apk "https://aka.doubaocdn.com/s/qrvdylb3VN"
-          echo "5ed00cecbd941fa5e0c3b40576fe3e19b560c139ead7a28be38c7627eeca14b8  MacroGen-3D-2.9.51-90.apk" | sha256sum -c -
+          set -x
+          curl -L --fail --max-time 120 --retry 2 --retry-delay 3 -o MacroGen-3D-2.9.51-90.apk "https://aka.doubaocdn.com/s/qrvdylb3VN"
           ls -l MacroGen-3D-2.9.51-90.apk
+          echo "5ed00cecbd941fa5e0c3b40576fe3e19b560c139ead7a28be38c7627eeca14b8  MacroGen-3D-2.9.51-90.apk" | sha256sum -c -
       - name: Create release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create v2.9.51 MacroGen-3D-2.9.51-90.apk \
+          set -x
+          timeout 120 gh release create v2.9.51 MacroGen-3D-2.9.51-90.apk \
             --repo "$GITHUB_REPOSITORY" \
             --title "MacroGen 3D 2.9.51" \
-            --notes "Android 2.9.51 (90): polyfill FinalizationRegistry/WeakRef for old WebView (Android 10, Chromium 74-83), fixing boot error and blank screen on vivo Y30 and similar devices."
+            --notes "Android 2.9.51 (90): polyfill FinalizationRegistry/WeakRef for old WebView (Android 10, Chromium 74-83), fixing the boot error on vivo Y30 and similar devices."
