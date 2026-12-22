@@ -37,7 +37,17 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
-            build
+            build 2>&1 | tee build.log
+
+      - name: Upload build failure log
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -f build.log ]; then
+            gh release view ios-build-log --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create ios-build-log --repo "$GITHUB_REPOSITORY" --title "iOS build log" --notes "build diagnostics"
+            gh release upload ios-build-log build.log --repo "$GITHUB_REPOSITORY" --clobber
+          fi
 
       - name: Package unsigned ipa
         run: |
