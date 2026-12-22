@@ -9,12 +9,12 @@
     "changelog": "新增启动主页（3D 工作台 / 加工中心模拟 / 检查更新）；工作台返回键改为回主页；增加加工中心模拟，有问题反馈"
   },
   "android3d": {
-    "versionCode": 91,
-    "versionName": "2.9.52",
+    "versionCode": 92,
+    "versionName": "2.9.53",
     "package": "com.sqc.macrogen3d",
-    "url": "https://github.com/sqc4293298sqc/MacroGen/releases/download/v2.9.52/MacroGen-3D-2.9.52-91.apk",
+    "url": "https://github.com/sqc4293298sqc/MacroGen/releases/download/v2.9.53/MacroGen-3D-2.9.53-92.apk",
     "size": 8209139,
-    "sha256": "b224c32c3f042759fb521a17461c95d567138caf1754fd7a70f9d94e464f383a",
-    "changelog": "老 WebView 启动时不再加载 3D 内核，先保证宏程序、公差、转速等 2D 功能正常；3D 建模需 WebView Chromium 114 以上，进入时会提示升级。"
+    "sha256": "a01f8b3d384b21b095cb114c0441b5655d9a5a3b762053a283f9f0b18cffd0f7",
+    "changelog": "尺寸公差查询补全 K/M/N/P 孔，并按 GB/T 1800 修正 IT≤8 的 Δ 偏差；G 代码预览解析继续忽略 N 行号，不影晌带行号程序的仿真。"
   }
 }
