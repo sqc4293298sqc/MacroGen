@@ -2,10 +2,13 @@ name: build-ipa
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ main, master, feat/ios-text-to-cad ]
     paths-ignore:
-      - 'update.json' 
+      - 'update.json'
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -49,3 +52,18 @@ jobs:
           name: MacroGen-ipa
           path: MacroGen-unsigned.ipa
           retention-days: 30
+
+      - name: Publish unsigned ipa release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          TAG="ios-v2.9.40"
+          FILE="MacroGen-2.9.40-81-unsigned.ipa"
+          cp MacroGen-unsigned.ipa "$FILE"
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$FILE" --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$TAG" "$FILE" --repo "$GITHUB_REPOSITORY" --title "MacroGen iOS 2.9.40" --notes "iOS 2.9.40 (81): 尺寸公差查询补全 K/M/N/P 孔，并按 GB/T 1800 修正 IT≤8 的 Δ 偏差。"
+          fi
+          ls -lh "$FILE"

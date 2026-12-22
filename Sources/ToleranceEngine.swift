@@ -33,8 +33,10 @@ enum ToleranceEngine {
     static let mEi = [2, 4, 6, 7, 8, 9, 11, 13, 15, 17, 20, 21, 23]
     static let nEi = [4, 8, 10, 12, 15, 17, 20, 23, 27, 31, 34, 37, 40]
     static let pEi = [6, 12, 15, 18, 22, 26, 32, 37, 43, 50, 56, 62, 68]
+    /// IT4，用于计算 IT5 相对 IT4 的 Δ 修正
+    static let it4 = [3, 4, 4, 5, 6, 7, 8, 10, 12, 14, 16, 18, 20]
 
-    static let holePositions = ["H", "G", "F", "E", "D", "JS"]
+    static let holePositions = ["H", "G", "F", "E", "D", "JS", "K", "M", "N", "P"]
     static let shaftPositions = ["h", "g", "f", "e", "d", "js", "k", "m", "n", "p"]
     static let minGrade = 5
     static let maxGrade = 12
@@ -72,12 +74,27 @@ enum ToleranceEngine {
         }
     }
 
+    static func deltaIT(_ i: Int, _ grade: Int) -> Int {
+        guard grade >= 5, grade <= 8 else { return 0 }
+        let current = itTable[grade - 5][i]
+        let previous = grade == 5 ? it4[i] : itTable[grade - 6][i]
+        return current - previous
+    }
+
     static func holeDev(_ pos: String, _ size: Double, _ grade: Int) -> (Int, Int, Int)? {
-        guard let _ = rangeIndex(size), let t = it(size, grade) else { return nil }
+        guard let i = rangeIndex(size), let t = it(size, grade) else { return nil }
         if pos == "JS" { return (t / 2, -t / 2, t) }
         if pos == "H" { return (t, 0, t) }
-        guard let s = shaftDev(pos.lowercased(), size, grade) else { return nil }
-        let ei = -s.0
+        let code = pos.lowercased()
+        guard let s = shaftDev(code, size, grade) else { return nil }
+        var base = s.0
+        // K 孔 IT≤8 统一以 k 轴 IT4~IT7 的基本偏差为基准，K8 也沿用 kEi 而非 0
+        if code == "k" && grade == 8 { base = kEi[i] + t }
+        var ei = -base
+        // GB/T 1800：K/M/N 孔 IT≤8、P 孔 IT≤7 时，ES = -ei + Δ，Δ = ITn - IT(n-1)
+        if ((code == "k" || code == "m" || code == "n") && grade <= 8) || (code == "p" && grade <= 7) {
+            ei += deltaIT(i, grade)
+        }
         return (ei + t, ei, t)
     }
 
