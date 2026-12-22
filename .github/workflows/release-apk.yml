@@ -18,15 +18,15 @@ jobs:
       - name: Download APK
         run: |
           set -x
-          curl -L --fail --max-time 120 --retry 2 --retry-delay 3 -o MacroGen-3D-2.9.52-91.apk "https://aka.doubaocdn.com/s/6iyErgz7m8"
-          ls -l MacroGen-3D-2.9.52-91.apk
-          echo "b224c32c3f042759fb521a17461c95d567138caf1754fd7a70f9d94e464f383a  MacroGen-3D-2.9.52-91.apk" | sha256sum -c -
+          curl -L --fail --max-time 120 --retry 2 --retry-delay 3 -o MacroGen-3D-2.9.53-92.apk "https://aka.doubaocdn.com/s/haQF4RkOTC"
+          ls -l MacroGen-3D-2.9.53-92.apk
+          echo "a01f8b3d384b21b095cb114c0441b5655d9a5a3b762053a283f9f0b18cffd0f7  MacroGen-3D-2.9.53-92.apk" | sha256sum -c -
       - name: Create release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -x
-          timeout 120 gh release create v2.9.52 MacroGen-3D-2.9.52-91.apk \
+          timeout 120 gh release create v2.9.53 MacroGen-3D-2.9.53-92.apk \
             --repo "$GITHUB_REPOSITORY" \
-            --title "MacroGen 3D 2.9.52" \
-            --notes "Android 2.9.52 (91): skip OCCT at startup on WebView below Chromium 114; app opens with 2D tools even when 3D kernel is unsupported, and shows WebView upgrade guidance when entering 3D."
+            --title "MacroGen 3D 2.9.53" \
+            --notes "Android 2.9.53 (92): 尺寸公差查询补全 K/M/N/P 孔，按 GB/T 1800 修正 IT≤8 的 Δ 偏差；仿真解析保持忽略 N 行号。"
