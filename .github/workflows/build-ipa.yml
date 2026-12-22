@@ -20,6 +20,18 @@ jobs:
       - name: Install xcodegen
         run: brew install xcodegen
 
+      - name: Prepare OCCTSwift 3.0.0
+        run: |
+          git clone --depth 1 --branch v3.0.0 https://github.com/SecondMouseAU/OCCTSwift.git Vendor/OCCTSwift
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("Vendor/OCCTSwift/Package.swift")
+          s = p.read_text()
+          s = s.replace("https://github.com/SecondMouseAU/OCCTSwift/releases/download/v3.0.0/OCCT.xcframework.zip", "https://github.com/SecondMouseAU/OCCTSwift/releases/download/kernel-8.0.2-c2/OCCT.xcframework.zip")
+          s = s.replace("77df5a0ae860b0f947353ff6eabf0ab25eb810ef0ce135b56bc60ff1e3e52ef2", "0a01bb7911c2d8a3626af28f813a4d328fadb734e71d0f02f4e6280712d121a0")
+          p.write_text(s)
+          PY
+
       - name: Generate Xcode project
         run: xcodegen generate
 

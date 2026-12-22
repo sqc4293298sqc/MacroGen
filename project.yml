@@ -7,8 +7,7 @@ options:
 
 packages:
   OCCTSwift:
-    url: https://github.com/SecondMouseAU/OCCTSwift
-    from: 3.0.0
+    path: Vendor/OCCTSwift
 
 targets:
   MacroGen:
